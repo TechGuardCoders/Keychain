@@ -60,3 +60,13 @@ uv venv && uv pip install pytest && uv run pytest -q
 ```
 
 CI runs the same suite on every push (`.github/workflows/ci.yml`).
+
+## Docker
+
+Multi-stage, multi-arch (amd64 + arm64), non-root runtime image.
+
+```bash
+docker build --target test .          # run the test suite in-container
+docker build -t keychain .              # runtime image (smoke import)
+docker run --rm keychain
+```
